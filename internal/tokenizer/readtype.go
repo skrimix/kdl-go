@@ -323,9 +323,8 @@ func (s *Scanner) readIdentifier() (TokenID, []byte, error) {
 	case '{', '}', '<', '>', ';', '[', ']', '=', ',':
 		return Unknown, nil, fmt.Errorf("unexpected character %c", c)
 
-	case '\\', '(', ')', '.', '_', '?', '/':
+	case '\\', '(', ')', '/':
 		if !s.RelaxedNonCompliant.Permit(relaxed.NGINXSyntax) {
-			// some of these arent actually forbidden by the spec, but the test cases indicate that they should be disallowed
 			return Unknown, nil, fmt.Errorf("unexpected character %c", c)
 		}
 
